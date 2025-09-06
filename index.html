@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Colegio Dios es Amor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      background: #0f1419;
+      color: #f1f1f1;
+      scroll-behavior: smooth;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* ----- Página de Registro ----- */
+    .registro-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a237e 0%, #0f1419 100%);
+      padding: 20px;
+    }
+
+    .registro-form {
+      background: #1e2937;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(26, 35, 126, 0.3);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      border: 2px solid #1a237e;
+    }
+
+    .registro-form h1 {
+      color: #ffd700;
+      margin-bottom: 10px;
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .registro-form p {
+      color: #b0bec5;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #f1f1f1;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #1a237e;
+      border-radius: 5px;
+      background: #0f1419;
+      color: #f1f1f1;
+      font-size: 1rem;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #ffd700;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    /* Contenedor para el teléfono */
+    .phone-container {
+      display: flex;
+      gap: 8px;
+    }
+
+    .country-select {
+      min-width: 90px;
+      width: 90px;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .phone-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .phone-input::placeholder {
+      color: #666;
+      font-style: italic;
+      opacity: 1;
+    }
+
+    .btn-registro {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+    }
+
+    .btn-registro:hover {
+      background: linear-gradient(135deg, #3949ab 0%, #1a237e 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(26, 35, 126, 0.4);
+    }
+
+    /* ----- Sitio Principal (oculto inicialmente) ----- */
+    .main-site {
+      display: none;
+    }
+
+    /* ----- Barra Superior ----- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #1a237e 0%, #0f1419 100%);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(26, 35, 126, 0.3);
+    }
+
+    header img.logo {
+      width: 60px;
+      height: auto;
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-info {
+      margin-left: 20px;
+      color: #ffd700;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: #f1f1f1;
+      font-weight: 400;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-logout {
+      margin-left: 20px;
+      padding: 8px 15px;
+      background: linear-gradient(135deg, #c62828 0%, #d32f2f 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+      transform: translateY(-2px);
+    }
+
+    /* ----- Hero Principal ----- */
+    .hero {
+      background: linear-gradient(135deg, rgba(26, 35, 126, 0.8), rgba(15, 20, 25, 0.9)), url("https://via.placeholder.com/1200x500.png?text=COLEGIO+DIOS+ES+AMOR") center/cover no-repeat;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(26, 35, 126, 0.4), rgba(15, 20, 25, 0.6));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin: 10px 0 30px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      color: #e3f2fd;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      margin: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #3949ab 0%, #1a237e 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(26, 35, 126, 0.4);
+    }
+
+    /* ----- Sección General ----- */
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ffd700;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 2.5rem;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+
+    /* ----- Sección Información ----- */
+    #informacion {
+      margin-bottom: 50px;
+      padding: 50px 30px;
+      background: linear-gradient(135deg, #1e2937 0%, #0f1419 100%);
+      border-radius: 15px;
+      border: 2px solid #1a237e;
+      box-shadow: 0 10px 30px rgba(26, 35, 126, 0.2);
+    }
+
+    #informacion p {
+      text-align: center;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: auto;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+      color: #e3f2fd;
+    }
+
+    /* ----- Proceso Educativo ----- */
+    #proceso {
+      margin-top: 50px;
+    }
+
+    .proceso-pasos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .paso {
+      background: linear-gradient(135deg, #1e2937 0%, #263238 100%);
+      padding: 35px 25px;
+      border-radius: 15px;
+      text-align: center;
+      position: relative;
+      transition: all 0.4s ease;
+      border: 2px solid #1a237e;
+      box-shadow: 0 5px 15px rgba(26, 35, 126, 0.2);
+    }
+
+    .paso:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+      border-color: #ffd700;
+    }
+
+    .paso-numero {
+      background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+      color: #ffd700;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 auto 25px;
+      box-shadow: 0 4px 15px rgba(26, 35, 126, 0.4);
+      border: 3px solid #ffd700;
+    }
+
+    .paso h3 {
+      color: #ffd700;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .paso p {
+      font-weight: 300;
+      line-height: 1.7;
+      color: #e3f2fd;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* ----- Footer ----- */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #1a237e 0%, #0f1419 100%);
+      color: #b0bec5;
+      margin-top: 50px;
+      border-top: 3px solid #ffd700;
+    }
+
+    footer h3 {
+      color: #ffd700;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 1.8rem;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(26, 35, 126, 0.2);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 215, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .contact-item img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .contact-item a {
+      color: #e3f2fd;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-item a:hover {
+      color: #ffd700;
+    }
+
+    /* ----- Responsive ----- */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .registro-form {
+        padding: 30px 20px;
+      }
+      
+      .nav-left {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .user-info {
+        margin-left: 0;
+        margin-top: 8px;
+        font-size: 0.9rem;
+      }
+
+      .phone-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .country-select {
+        width: 100%;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .proceso-pasos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Página de Registro -->
+  <div id="registro-page" class="registro-container">
+    <form class="registro-form" id="registroForm">
+      <h1>Colegio Dios es Amor</h1>
+      <p>Accede a nuestro portal educativo institucional</p>
+      
+      <div class="form-group">
+        <label for="nombreUsuario">Nombre Completo:</label>
+        <input type="text" id="nombreUsuario" name="nombreUsuario" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Correo Electrónico:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="genero">Rol en la Institución:</label>
+        <select id="genero" name="genero" required>
+          <option value="">Selecciona tu rol</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="padre">Padre de Familia</option>
+          <option value="docente">Docente</option>
+          <option value="administrativo">Personal Administrativo</option>
+          <option value="directivo">Directivo</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="btn-registro">Ingresar al Portal</button>
+    </form>
+  </div>
+
+  <!-- Sitio Principal -->
+  <div id="main-site" class="main-site">
+    <!-- Barra superior -->
+    <header>
+      <div class="nav-left">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 L90 35 L90 75 L50 90 L10 75 L10 35 Z' fill='%231a237e' stroke='%23ffd700' stroke-width='3'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%23ffd700'/%3E%3Cpath d='M50 35 L50 65 M35 50 L65 50' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" alt="Escudo" class="logo">
+        <div class="user-info">
+          Bienvenido/a, <span id="usuarioLogueado"></span>
+        </div>
+      </div>
+      <nav>
+        <a href="#informacion">Institución</a>
+        <a href="#proceso">Metodología</a>
+        <a href="#contacto">Contacto</a>
+        <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+      </nav>
+    </header>
+
+    <!-- Hero principal -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Colegio Dios es Amor</h1>
+        <p>Formación integral con valores cristianos y excelencia académica</p>
+        <a href="#informacion"><button class="btn">Conoce Nuestra Institución</button></a>
+        <a href="#proceso"><button class="btn">Metodología Educativa</button></a>
+      </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <main>
+      <!-- Información institucional -->
+      <section id="informacion">
+        <h2>Nuestra Institución</h2>
+        <p>
+          El <strong>Colegio Dios es Amor</strong> es una institución educativa comprometida con la formación integral de nuestros estudiantes, 
+          fundamentada en principios y valores cristianos que fortalecen el carácter y la personalidad.
+          <br><br>
+          Ofrecemos una educación de calidad que combina la excelencia académica con la formación en valores, 
+          preparando a nuestros estudiantes para enfrentar los desafíos del futuro con sabiduría, integridad y amor al prójimo.
+          <br><br>
+          <strong>Nuestra misión es formar líderes íntegros que transformen positivamente la sociedad, 
+          guiados por los principios del amor, la verdad y la justicia.</strong>
+        </p>
+      </section>
+
+      <!-- Metodología Educativa -->
+      <section id="proceso">
+        <h2>Nuestra Metodología Educativa</h2>
+        <div class="proceso-pasos">
+          <div class="paso">
+            <div class="paso-numero">1</div>
+            <h3>Valores Cristianos</h3>
+            <p>Formamos el carácter de nuestros estudiantes basándonos en principios bíblicos, desarrollando virtudes como el amor, la honestidad, la responsabilidad y el respeto.</p>
+          </div>
+          <div class="paso">
+            <div class="paso-numero">2</div>
+            <h3>Excelencia Académica</h3>
+            <p>Implementamos metodologías pedagógicas innovadoras que garantizan un aprendizaje significativo y el desarrollo de competencias para la vida.</p>
+          </div>
+          <div class="paso">
+            <div class="paso-numero">3</div>
+            <h3>Desarrollo Integral</h3>
+            <p>Promovemos el crecimiento en todas las dimensiones: espiritual, intelectual, emocional, social y física, formando personas completas.</p>
+          </div>
+          <div class="paso">
+            <div class="paso-numero">4</div>
+            <h3>Acompañamiento</h3>
+            <p>Brindamos seguimiento personalizado a cada estudiante, identificando sus fortalezas y áreas de mejora para potenciar su desarrollo.</p>
+          </div>
+          <div class="paso">
+            <div class="paso-numero">5</div>
+            <h3>Comunidad Educativa</h3>
+            <p>Fomentamos la participación activa de padres, estudiantes y docentes en el proceso formativo, creando una verdadera familia educativa.</p>
+          </div>
+          <div class="paso">
+            <div class="paso-numero">6</div>
+            <h3>Proyección Social</h3>
+            <p>Preparamos líderes comprometidos con su comunidad, capaces de generar cambios positivos y contribuir al bienestar social.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto">
+      <h3>Contacto Institucional</h3>
+      <div class="contact-info">
+        <div class="contact-item">
+          <img src="https://media.discordapp.net/attachments/1049461673473359882/1406510429815046174/raw.png?ex=68a2ba6a&is=68a168ea&hm=bb90209d9763896f34fbab2abf2ad252e2b505e6d6e09a8c279f1c6f14034deb&=&format=webp&quality=lossless&width=543&height=543" alt="Email">
+          <a href="mailto:info@colegiodiosesamor.edu.co">info@colegiodiosesamor.edu.co</a>
+        </div>
+        <div class="contact-item">
+          <img src="https://media.discordapp.net/attachments/1049461673473359882/1406511643298369547/raw.png?ex=68a2bb8b&is=68a16a0b&hm=13150ed23231640236abb0d91a61f1f9244cb1988514c632b92489bf30509508&=&format=webp&quality=lossless&width=543&height=543" alt="Facebook">
+          <a href="https://facebook.com/ColegioDisEsAmor" target="_blank">Colegio Dios es Amor</a>
+        </div>
+        <div class="contact-item">
+          <img src="https://media.discordapp.net/attachments/1049461673473359882/1406511669995245640/raw.png?ex=68a2bb91&is=68a16a11&hm=35376db3fc60866a1feb57fc05751f931c2ebb2fe7c35cf7a35c78bbbea4d90d&=&format=webp&quality=lossless&width=543&height=543" alt="WhatsApp">
+          <a href="https://wa.me/573001234567" target="_blank">300 123 4567</a> - 
+          <a href="https://wa.me/573109876543" target="_blank">310 987 6543</a>
+        </div>
+      </div>
+      <br>
+      <p>© 2025 Colegio Dios es Amor - Formando líderes con amor y excelencia</p>
+    </footer>
+  </div>
+
+  <script>
+    // Variable global para almacenar datos del usuario
+    let usuarioActual = null;
+
+    // Manejar el envío del formulario de registro
+    document.getElementById('registroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Obtener los datos del formulario
+      const nombreUsuario = document.getElementById('nombreUsuario').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const rol = document.getElementById('genero').value;
+      
+      // Validación básica
+      if (!nombreUsuario || !email || !rol) {
+        alert('Por favor, completa todos los campos');
+        return;
+      }
+      
+      // Validar email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Por favor, ingresa un correo electrónico válido');
+        return;
+      }
+      
+      // Guardar datos del usuario
+      usuarioActual = {
+        nombreUsuario: nombreUsuario,
+        email: email,
+        rol: rol,
+        fechaRegistro: new Date().toISOString()
+      };
+      
+      // Mostrar el sitio principal y ocultar el registro
+      mostrarSitioWeb();
+    });
+
+    function mostrarSitioWeb() {
+      // Ocultar página de registro
+      document.getElementById('registro-page').style.display = 'none';
+      
+      // Mostrar sitio principal
+      document.getElementById('main-site').style.display = 'block';
+      
+      // Mostrar nombre del usuario en la barra superior
+      document.getElementById('usuarioLogueado').textContent = usuarioActual.nombreUsuario;
+      
+      // Scroll suave al inicio
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cerrarSesion() {
+      // Confirmar cierre de sesión
+      if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+        // Limpiar datos del usuario
+        usuarioActual = null;
+        
+        // Ocultar sitio principal
+        document.getElementById('main-site').style.display = 'none';
+        
+        // Mostrar página de registro
+        document.getElementById('registro-page').style.display = 'flex';
+        
+        // Limpiar formulario
+        document.getElementById('registroForm').reset();
+        
+        // Scroll al inicio
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Función para obtener datos del usuario (para futuras funcionalidades)
+    function obtenerDatosUsuario() {
+      return usuarioActual;
+    }
+  </script>
+</body>
+</html>
